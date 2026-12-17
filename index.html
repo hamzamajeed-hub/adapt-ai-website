@@ -457,6 +457,20 @@
     .cs-title { font-size: 28px !important; }
   }
 </style>
+<style id="small-screen-fixes">
+  /* Industries "Trusted across" stats: wrap instead of running off-screen */
+  @media (max-width: 640px) {
+    [data-ind-stats] { flex-wrap: wrap; gap: 14px 22px !important; }
+    [data-ind-stats] > span:first-child { flex-basis: 100%; }
+    [data-ind-stats] > span:nth-child(even) { display: none !important; }
+  }
+  /* "Ready to automate" CTA card: tighter padding, full-width button */
+  @media (max-width: 640px) {
+    [data-tst-ctacard] { margin-top: 56px !important; padding: 32px 22px !important; gap: 24px !important; }
+    [data-tst-cta] { width: 100%; justify-content: space-between; font-size: 16px !important; }
+  }
+  #contact a[href^="mailto:"] { overflow-wrap: anywhere; }
+</style>
 </head>
 <body>
 
@@ -690,7 +704,7 @@
   [data-sol-row] { --soltextw: calc((min(1280px, 100vw) - 80px) * 0.225); }
   @media (max-width: 1180px) { [data-sol-row] { height: 528px !important; gap: 14px !important; --soltextw: calc((100% - 110px) * 0.32); } }
   @media (max-width: 1000px) { [data-sol-row] { height: 492px !important; --soltextw: calc((100% - 110px) * 0.3); } }
-  @media (max-width: 1000px) { [data-sol-row] { flex-direction: column; height: auto !important; gap: 14px !important; --soltextw: calc(100% - 56px); } [data-sol-row] article { flex: 1 1 auto !important; min-width: 0 !important; min-height: 300px; } }
+  @media (max-width: 1180px) { [data-sol-row] { flex-direction: column; height: auto !important; gap: 14px !important; --soltextw: calc(100% - 56px); } [data-sol-row] article { flex: 1 1 auto !important; min-width: 0 !important; min-height: 300px; } }
   [data-ill-ring] { animation: illring calc(var(--sp) * 3.2s) cubic-bezier(.3,.6,.4,1) infinite; }
   @keyframes illring { 0% { transform: scale(.72); opacity: .5; } 100% { transform: scale(1.5); opacity: 0; } }
   [data-ill-node] { animation: illnode calc(var(--sp) * 2.6s) ease-in-out infinite; }
@@ -735,7 +749,7 @@
 
   /* ===== MOBILE RESPONSIVE OVERRIDES ===== */
   @media (max-width: 640px) {
-    [style*="padding: 0 40px"] { padding-left: 18px !important; padding-right: 18px !important; }
+    :is([style*="padding: 0 40px"], [style*='padding: 0px 40px']) { padding-left: 18px !important; padding-right: 18px !important; }
     [style*="padding: 10px 40px 0"] { padding-left: 18px !important; padding-right: 18px !important; }
   }
 
@@ -743,7 +757,7 @@
 
   /* Footer columns: Services / Links / Contact stack on mobile */
   @media (max-width: 700px) {
-    [style*="repeat(3, minmax(0, 1fr)); gap: 40px"] { grid-template-columns: minmax(0, 1fr) !important; gap: 32px !important; }
+    :is([style*="repeat(3, minmax(0, 1fr)); gap: 40px"], [style*='repeat(3, minmax(0px, 1fr)); gap: 40px']) { grid-template-columns: minmax(0, 1fr) !important; gap: 32px !important; }
   }
 
   /* Work/portfolio case-study rows: image + text stack on mobile */
@@ -1143,7 +1157,7 @@
     [data-sol-row] { margin-top: 28px !important; }
   }
   @media (max-width: 640px) {
-    #solutions [style*="padding: 0 40px"] { padding-left: 18px !important; padding-right: 18px !important; }
+    #solutions :is([style*="padding: 0 40px"], [style*='padding: 0px 40px']) { padding-left: 18px !important; padding-right: 18px !important; }
     [data-sol-row] { padding: 0 !important; gap: 12px !important; margin-top: 24px !important; }
     [data-sol-row] article { min-height: 240px !important; }
   }
@@ -1151,7 +1165,7 @@
   /* ---------- INDUSTRIES ---------- */
   @media (max-width: 900px) {
     #industries { padding: 28px 0 40px !important; }
-    #industries [style*="padding: 0 40px"] { padding-left: 18px !important; padding-right: 18px !important; }
+    #industries :is([style*="padding: 0 40px"], [style*='padding: 0px 40px']) { padding-left: 18px !important; padding-right: 18px !important; }
 
     /* Industry prev/next controls — align counter + buttons neatly on mobile */
     #industries [style*="justify-content: flex-end"][style*="gap: 14px"] {
@@ -1184,7 +1198,7 @@
 
   /* Section eyebrow numbering ("01 — About us") — stay legible on phones */
   @media (max-width: 640px) {
-    [data-reveal][style*="font-family: 'IBM Plex Mono'"][style*="letter-spacing: 0.14em"] {
+    [data-reveal]:is([style*="font-family: 'IBM Plex Mono'"], [style*='font-family: "IBM Plex Mono"'])[style*="letter-spacing: 0.14em"] {
       font-size: 10.5px !important;
     }
   }
@@ -1192,7 +1206,7 @@
   /* ---------- WORK / CASE STUDIES ---------- */
   @media (max-width: 900px) {
     #work { padding: 28px 0 32px !important; }
-    #work [style*="padding: 0 40px"] { padding-left: 18px !important; padding-right: 18px !important; }
+    #work :is([style*="padding: 0 40px"], [style*='padding: 0px 40px']) { padding-left: 18px !important; padding-right: 18px !important; }
     /* Case studies: horizontal swipeable strip instead of a long stacked list
        behind a "View more" button — all 6 cards sit in one scroll-snap row so
        every one is reachable by swiping or the arrow button, none hidden. */
@@ -1208,6 +1222,7 @@
       -webkit-overflow-scrolling: touch !important;
       scrollbar-width: none !important;
       padding: 4px 18px 14px !important;
+      scroll-padding-inline: 18px;
       margin-left: -18px !important;
       margin-right: -18px !important;
     }
@@ -1245,7 +1260,7 @@
   /* ---------- TEAM ---------- */
   @media (max-width: 900px) {
     #team { padding: 32px 0 40px !important; }
-    #team [style*="padding: 0 40px"] { padding-left: 18px !important; padding-right: 18px !important; }
+    #team :is([style*="padding: 0 40px"], [style*='padding: 0px 40px']) { padding-left: 18px !important; padding-right: 18px !important; }
 
     /* Team band: reduce band padding so cards fill the visible width nicely */
     [data-team-band] {
@@ -1307,7 +1322,7 @@
   /* ---------- TESTIMONIALS ---------- */
   @media (max-width: 900px) {
     #testimonials { padding: 32px 0 44px !important; }
-    #testimonials [style*="padding: 0 40px"] { padding-left: 18px !important; padding-right: 18px !important; }
+    #testimonials :is([style*="padding: 0 40px"], [style*='padding: 0px 40px']) { padding-left: 18px !important; padding-right: 18px !important; }
     [data-tst-grid] { gap: 16px !important; }
 
     /* Testimonial cards — trim size and padding for mobile */
@@ -1395,7 +1410,7 @@
       font-size: 14px !important;
     }
     /* Caption — target it precisely by its unique inline font-family */
-    [data-tst-metrics] > div > span[style*="font-family: 'IBM Plex Mono'"] {
+    [data-tst-metrics] > div > span:is([style*="font-family: 'IBM Plex Mono'"], [style*='font-family: "IBM Plex Mono"']) {
       font-size: 10px !important;
       margin-top: 10px !important;
       letter-spacing: 0.06em !important;
@@ -1433,7 +1448,7 @@
   }
   @media (max-width: 480px) {
     [data-tst-metrics] > div > span[style*="clamp(28px"] { font-size: 24px !important; }
-    [data-tst-metrics] > div > span[style*="font-family: 'IBM Plex Mono'"] { font-size: 9.5px !important; letter-spacing: 0.05em !important; }
+    [data-tst-metrics] > div > span:is([style*="font-family: 'IBM Plex Mono'"], [style*='font-family: "IBM Plex Mono"']) { font-size: 9.5px !important; letter-spacing: 0.05em !important; }
     [data-tst-card] { padding: 20px 16px 18px !important; }
     [data-tst-card] p { font-size: 14.5px !important; line-height: 1.48 !important; }
     [data-tst-mark] { font-size: 46px !important; }
@@ -1443,7 +1458,7 @@
   /* ---------- CONTACT / FOOTER ---------- */
   @media (max-width: 900px) {
     #contact { padding: 40px 0 0 !important; }
-    #contact [style*="padding: 0 40px"] { padding-left: 20px !important; padding-right: 20px !important; }
+    #contact :is([style*="padding: 0 40px"], [style*='padding: 0px 40px']) { padding-left: 20px !important; padding-right: 20px !important; }
     #contact h2 { font-size: clamp(36px, 9vw, 60px) !important; }
     #contact p { font-size: 17px !important; }
     #contact [style*="margin-top: 150px"] { margin-top: 60px !important; padding: 40px 0 8px !important; gap: 30px !important; }
@@ -1458,11 +1473,11 @@
   }
   @media (max-width: 640px) {
     #contact a[href="#contact"][style*="background: oklch(0.6 0.19 260)"],
-    #contact a[href="#solutions"][style*="border: 1px solid oklch(0.95 0.02 258 / .45)"] {
+    #contact a[href="#solutions"]:is([style*="border: 1px solid oklch(0.95 0.02 258 / .45)"], [style*='border: 1px solid oklch(0.95 0.02 258 / 0.45)']) {
       padding: 14px 26px !important;
       font-size: 15px !important;
     }
-    #contact [style*="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px"] {
+    #contact :is([style*="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px"], [style*='grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 40px']) {
       grid-template-columns: minmax(0, 1fr) !important;
       gap: 28px !important;
     }
@@ -1497,7 +1512,7 @@
       font-size: 17px !important;
     }
     /* Calendar day names (SUN MON TUE...) */
-    [style*="max-width: 1080px; max-height: 100%"] [style*="repeat(7, minmax(0, 1fr))"] {
+    [style*="max-width: 1080px; max-height: 100%"] :is([style*="repeat(7, minmax(0, 1fr))"], [style*='repeat(7, minmax(0px, 1fr))']) {
       gap: 4px !important;
     }
     /* Calendar day cells */
@@ -1552,7 +1567,7 @@
     }
 
     /* 3. Inner info grid → single column stack (Email / Talk to us / Services / Follow us) */
-    [sc-camel-on-mouse-move] [style*="repeat(2, minmax(0, 1fr))"] {
+    [sc-camel-on-mouse-move] :is([style*="repeat(2, minmax(0, 1fr))"], [style*='repeat(2, minmax(0px, 1fr))']) {
       display: flex !important;
       flex-direction: column !important;
       grid-template-columns: none !important;
@@ -1569,7 +1584,7 @@
     [sc-camel-on-mouse-move] [style*="padding: 22px 0 22px 24px"] {
       padding: 0 !important;
     }
-    [sc-camel-on-mouse-move] [style*="border-right: 1px solid oklch(0.2 0.006 80 / .08)"] {
+    [sc-camel-on-mouse-move] :is([style*="border-right: 1px solid oklch(0.2 0.006 80 / .08)"], [style*='border-right: 1px solid oklch(0.2 0.006 80 / 0.08)']) {
       border-right: none !important;
       padding: 0 !important;
     }
@@ -1674,12 +1689,12 @@
   /* ---------- Universal section rhythm on small screens ---------- */
   @media (max-width: 640px) {
     /* Consistent horizontal gutters across the site */
-    section [style*="max-width: 1280px"][style*="padding: 0 40px"] {
+    section [style*="max-width: 1280px"]:is([style*="padding: 0 40px"], [style*='padding: 0px 40px']) {
       padding-left: 18px !important;
       padding-right: 18px !important;
     }
     /* Reduce mono-caption oversized letter-spacing on very small screens */
-    [style*="font-family: 'IBM Plex Mono'"][style*="letter-spacing: 0.14em"] {
+    :is([style*="font-family: 'IBM Plex Mono'"], [style*='font-family: "IBM Plex Mono"'])[style*="letter-spacing: 0.14em"] {
       letter-spacing: 0.12em !important;
     }
   }
@@ -1734,7 +1749,7 @@
 
   @media (max-width: 900px) {
     #faqs { padding: 40px 0 !important; }
-    #faqs [style*="padding: 0 40px"] { padding-left: 18px !important; padding-right: 18px !important; }
+    #faqs :is([style*="padding: 0 40px"], [style*='padding: 0px 40px']) { padding-left: 18px !important; padding-right: 18px !important; }
     /* Stack the header + list into one column on mobile */
     [data-faq-grid] {
       grid-template-columns: minmax(0, 1fr) !important;
@@ -2609,7 +2624,7 @@
       </div>
 
       <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 28px; padding-top: 24px; border-top: 1px solid oklch(0.2 0.006 80 / .07); flex-wrap: wrap; gap: 24px;">
-        <div style="display: flex; align-items: center; gap: 22px;">
+        <div data-ind-stats="" style="display: flex; align-items: center; gap: 22px;">
           <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(0.5 0.01 80); line-height: 1.5;">Trusted across<br>industries</span>
           <span style="width: 1px; height: 36px; background: oklch(0.2 0.006 80 / .1); display: block;"></span>
           <span style="display: block;"><span style="font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: oklch(0.5 0.2 260);" data-count="6" data-suffix="+">0+</span><br><span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: oklch(0.5 0.01 80);">Industries</span></span>
@@ -3299,7 +3314,7 @@
       </div>
       </div>
 
-      <div data-reveal="" data-delay="140" style="margin-top: 92px; position: relative; overflow: hidden; border-radius: 24px; border: 1px solid oklch(0.6 0.19 260 / .26); background: linear-gradient(150deg, oklch(1 0 0) 0%, oklch(0.992 0.003 84) 44%, oklch(0.968 0.024 260) 100%); box-shadow: 0 1px 1px oklch(0.2 0.006 80 / .04), 0 30px 64px -40px oklch(0.6 0.19 260 / .5); padding: 52px 56px; display: flex; align-items: center; justify-content: space-between; gap: 48px; flex-wrap: wrap;">
+      <div data-tst-ctacard="" data-reveal="" data-delay="140" style="margin-top: 92px; position: relative; overflow: hidden; border-radius: 24px; border: 1px solid oklch(0.6 0.19 260 / .26); background: linear-gradient(150deg, oklch(1 0 0) 0%, oklch(0.992 0.003 84) 44%, oklch(0.968 0.024 260) 100%); box-shadow: 0 1px 1px oklch(0.2 0.006 80 / .04), 0 30px 64px -40px oklch(0.6 0.19 260 / .5); padding: 52px 56px; display: flex; align-items: center; justify-content: space-between; gap: 48px; flex-wrap: wrap;">
         <div style="position: absolute; right: -8%; top: -60%; width: 560px; height: 560px; border-radius: 999px; background: radial-gradient(circle, oklch(0.6 0.19 260 / .18) 0%, transparent 68%); pointer-events: none;"></div>
         <div style="position: relative; max-width: 30ch;">
           <h3 style="margin: 0; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.08; letter-spacing: -0.036em; font-weight: 500;">Ready to automate your business?</h3>
