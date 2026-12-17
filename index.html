@@ -26,8 +26,8 @@
 <link rel="dns-prefetch" href="https://fonts.gstatic.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" fetchpriority="high" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=optional"></noscript>
+<link rel="preload" as="style" fetchpriority="high" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=optional"></noscript>
 <meta name="theme-color" content="#fafafa">
 <meta name="color-scheme" content="light">
 <!-- Instant paint stylesheet: applied before big scripts finish decoding -->
@@ -470,11 +470,40 @@
       </svg>
       <span class="splash-name">Addapt<span>AI</span></span>
     </span>
-    <span class="splash-tag">AI Automation Studio</span>
+    <span class="splash-tag">AI Systems Studio</span>
     <span class="splash-bar"></span>
   </div>
 </div>
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500&display=swap">
+<style id="desktop-landing">
+.d-only, .h-d { display: none; }
+@media (min-width: 981px) {
+  .h-m, [data-float] > button, [data-hero-agents] > svg { display: none !important; }
+  .h-d { display: inline; }
+  header[style*="opacity: 0"] * { pointer-events: none !important; }
+  body:has([data-burger][data-open="on"]) .d-book { visibility: hidden; }
+  .d-book, .d-cta { display: inline-block; border: 0; background: oklch(0.55 0.2 260); color: #fff; font-weight: 500; cursor: pointer; }
+  .d-book { pointer-events: auto; padding: 12px 22px; border-radius: 999px; font-size: 14.5px; background: oklch(0.44 0.175 262); margin-left: auto; margin-right: -12px; }
+  #top h1, #top h1 * { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; }
+  .d-cta { padding: 18px 48px; border-radius: 14px; font-size: 19px; margin-top: 16px; }
+  #top { min-height: auto !important; padding: 140px 0 48px !important; }
+  #top::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(oklch(0.55 0.06 260 / .28) 1px, transparent 1.5px); background-size: 18px 18px; pointer-events: none; }
+  [data-hero-grid] { grid-template-columns: minmax(0, 1fr) !important; gap: 48px !important; }
+  [data-hero-grid] > div:first-child { align-items: center !important; text-align: center !important; }
+  [data-hero-grid] h1 { font-size: clamp(44px, 5vw, 76px) !important; max-width: 18ch !important; }
+  [data-hero-grid] p { text-align: center; max-width: 720px !important; }
+  [data-hero-grid] [style*="margin-top: 40px"] { margin-top: 8px !important; gap: 20px !important; }
+  .hero-agents-frame { width: 100% !important; margin-top: 0 !important; padding-bottom: 56px; }
+  .hero-agents-label { position: static !important; transform: none !important; width: 100% !important; margin-bottom: 14px; }
+  [data-hero-agents] { display: flex; gap: 12px; height: auto !important; overflow-x: auto !important; padding: 8px 4px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .agent-card-wrap { position: relative !important; left: auto !important; top: auto !important; flex: 0 0 200px; width: 200px !important; min-height: 180px; animation: none !important; scroll-snap-align: start; }
+  .agent-card-inner > div:first-child { height: 100%; }
+  .hero-agents-nav { display: inline-flex; position: absolute; bottom: 0; width: 40px; height: 40px; border-radius: 999px; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; user-select: none; }
+  .hero-agents-nav-prev { right: 50px; background: #fff; border: 1px solid oklch(0.2 0.006 80 / .14); }
+  .hero-agents-nav-next { right: 4px; background: oklch(0.6 0.19 260); color: #fff; }
+}
+</style>
 <!-- PERSISTENT WALLPAPER CANVAS: outside the x-dc element so dc-runtime can never destroy it.
      Position:fixed puts it behind everything as a viewport-locked backdrop. -->
 <canvas id="wallpaperCanvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100vh; z-index: 0; pointer-events: none; display: block; background: #f7f6f4;"></canvas>
@@ -817,11 +846,11 @@
       align-items: center !important;
       gap: 6px !important;
     }
-    /* Hide the "AI Automation Studio" tagline in the compact bar (target it precisely) */
+    /* Hide the "AI Systems Studio" tagline in the compact bar (target it precisely) */
     [style*="position: fixed; top: 28px; left: 32px; z-index: 140;"] a > span:last-child {
       display: none !important;
     }
-    [style*="position: fixed; top: 28px; left: 32px; z-index: 140;"] [style*="AI Automation Studio"],
+    [style*="position: fixed; top: 28px; left: 32px; z-index: 140;"] [style*="AI Systems Studio"],
     [style*="position: fixed; top: 28px; left: 32px; z-index: 140;"] span[style*="padding-left: 32px"] {
       display: none !important;
     }
@@ -1733,6 +1762,7 @@
   <header ref="{{ navRef }}" style="position: fixed; top: 0; left: 0; right: 0; z-index: 210; background: none; pointer-events: none; transition: opacity .3s cubic-bezier(.2,.8,.2,1), transform .32s cubic-bezier(.2,.8,.2,1);">
     <div style="max-width: 1280px; margin: 0 auto; padding: 0 40px; height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 40px;">
       <span></span>
+      <button class="d-only d-book" sc-camel-on-click="{{ openBook }}">Book a call</button>
       <button data-burger="" data-open="{{ burgerOpen }}" sc-camel-on-click="{{ toggleMenu }}" aria-label="Menu" style="position: relative; background: none; border: 0; padding: 0; margin: 0; width: 38px; height: 32px; cursor: pointer; pointer-events: auto; display: block; font-family: inherit;">
         <span data-burger-row="" data-row="1" style="position: absolute; left: 0; top: 8px; display: flex; align-items: center; gap: 7px;">
           <span data-burger-dot=""></span>
@@ -1750,7 +1780,7 @@
     </div>
   </header>
 
-  <div ref="{{ floatRef }}" style="position: fixed; top: 28px; left: 32px; z-index: 140; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; transition: opacity .3s cubic-bezier(.2,.8,.2,1), transform .32s cubic-bezier(.2,.8,.2,1);">
+  <div data-float="" ref="{{ floatRef }}" style="position: fixed; top: 28px; left: 32px; z-index: 140; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; transition: opacity .3s cubic-bezier(.2,.8,.2,1), transform .32s cubic-bezier(.2,.8,.2,1);">
     <a href="#top" style="display: flex; flex-direction: column; gap: 3px; color: oklch(0.2 0.006 80);">
       <span style="display: flex; align-items: center; gap: 10px;">
         <span style="width: 24px; height: 24px; display: block; position: relative;">
@@ -1761,7 +1791,7 @@
         </span>
         <span style="font-size: 17px; font-weight: 600; letter-spacing: -0.03em;">Addapt<span style="color: oklch(0.6 0.19 260);">AI</span></span>
       </span>
-      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(0.55 0.01 80); padding-left: 32px;">AI Automation Studio</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(0.55 0.01 80); padding-left: 32px;">AI Systems Studio</span>
     </a>
     <button sc-camel-on-click="{{ openBook }}" style="display: inline-flex; align-items: center; gap: 12px; background: oklch(0.44 0.175 262); color: oklch(0.98 0.004 80); border: 1px solid oklch(0.5 0.2 261); border-radius: 999px; padding: 11px 8px 11px 20px; font-family: inherit; font-size: 14.5px; font-weight: 500; letter-spacing: -0.012em; cursor: pointer; box-shadow: 0 14px 30px -18px oklch(0.44 0.175 262 / .85), 0 1px 2px oklch(0.2 0.006 80 / .12); transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, background .3s ease;" style-hover="background: oklch(0.5 0.2 261); transform: translateY(-2px); box-shadow: 0 20px 38px -18px oklch(0.44 0.175 262 / .95);">
       Book a call
@@ -1949,7 +1979,7 @@
     <div data-hero-grid="" style="position: relative; z-index: 3; max-width: 1280px; margin: 0 auto; padding: 0 40px; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center;">
       <div style="min-width: 0; text-align: left; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px;">
       <h1 data-reveal="" data-delay="80" style="margin: 0; font-size: clamp(36px, 3.6vw, 58px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 500; max-width: min(15ch, 100%); text-wrap: balance; position: relative;">
-        In the age of AI, it's time to <span id="hero-verb" style="display: inline;">Build</span> with <span style="color: oklch(0.6 0.19 260);">Addapt.</span>
+        <span class="h-m">In the age of AI, it's time to <span id="hero-verb" style="display: inline;">Build</span> with <span style="color: oklch(0.6 0.19 260);">Addapt.</span></span><span class="h-d">In the age of AI, it’s time to <span style="color: oklch(0.6 0.19 260);">Addapt</span></span>
       </h1>
       <script>
         (function(){
@@ -1966,8 +1996,9 @@
       </script>
       <div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; justify-items: center; margin-top: 40px;">
         <p data-reveal="" data-delay="140" style="margin: 0; font-size: 20px; line-height: 1.55; color: oklch(0.45 0.01 80); letter-spacing: -0.015em; max-width: 560px; text-wrap: balance;">
-          We build voice agents, automations and custom software that help businesses adapt to AI — not just survive it.
+          We build intelligent systems that help businesses work smarter, move faster, and scale further.
         </p>
+        <button class="d-only d-cta" sc-camel-on-click="{{ openBook }}">Book a call →</button>
                 
       </div>
       </div>
@@ -2113,7 +2144,68 @@
     </div>
   </section>
 
-  <section style="padding: 0 0 20px; position: relative; background: oklch(0.98 0.004 80);">
+  <section id="vsl" class="vsl-section" data-video-src="">
+  <style>
+    .vsl-section { position: relative; padding: 24px 0 64px; background: linear-gradient(180deg, oklch(0.98 0.004 80) 0%, oklch(0.955 0.012 250) 100%); }
+    .vsl-wrap { max-width: 540px; margin: 0 auto; padding: 0 16px; }
+    .vsl-outer { position: relative; padding: 20px 20px 20px; border-radius: 18px; background: linear-gradient(135deg, #ffffff 0%, #f6f9fc 55%, #e8f2fb 100%); box-shadow: 0 30px 60px -30px oklch(0.3 0.06 260 / .35), 0 1px 2px oklch(0.2 0.006 80 / .05); border: 1px solid oklch(1 0 0 / .8); }
+    .vsl-window { background: #ffffff; border: 1px solid #ececec; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px -18px oklch(0.2 0.006 80 / .25); }
+    .vsl-bar { height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 22px; border-bottom: 1px solid #efefef; background: #ffffff; }
+    .vsl-bar i { width: 11px; height: 11px; border-radius: 999px; background: #d9d9d9; display: block; }
+    .vsl-url { flex: 1; height: 22px; margin-left: 22px; border-radius: 999px; background: #f2f2f2; }
+    .vsl-screen { position: relative; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; background: #ffffff; cursor: pointer; }
+    .vsl-screen iframe, .vsl-screen video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .vsl-play { width: 56px; height: 56px; border-radius: 999px; background: #0f7fd6; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 34px -8px rgba(15, 127, 214, .55); transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; }
+    .vsl-play svg { width: 22px; height: 22px; margin-left: 4px; }
+    .vsl-screen:hover .vsl-play, .vsl-screen:focus-visible .vsl-play { transform: scale(1.06); box-shadow: 0 18px 40px -8px rgba(15, 127, 214, .65); }
+    .vsl-screen:focus-visible { outline: 3px solid oklch(0.6 0.19 260 / .5); outline-offset: -3px; }
+    .vsl-screen.is-playing { cursor: default; }
+    .vsl-screen.is-playing .vsl-play { display: none; }
+    @media (max-width: 640px) {
+      .vsl-wrap { padding: 0 18px; }
+      .vsl-outer { padding: 22px 16px 22px; border-radius: 22px; }
+      .vsl-bar { height: 34px; padding: 0 14px; }
+      .vsl-play { width: 64px; height: 64px; }
+      .vsl-play svg { width: 24px; height: 24px; }
+    }
+  </style>
+  <div class="vsl-wrap">
+    <div class="vsl-outer">
+      <div class="vsl-window">
+        <div class="vsl-bar"><i></i><i></i><i></i><div class="vsl-url"></div></div>
+        <div class="vsl-screen" role="button" tabindex="0" aria-label="Play video" data-vsl-play>
+          <div class="vsl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.52.85l11.2-7.2a1 1 0 0 0 0-1.7L8.52 3.95A1 1 0 0 0 7 4.8z" fill="#ffffff"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var section = document.getElementById('vsl');
+    var screen = section && section.querySelector('[data-vsl-play]');
+    if (!screen) return;
+    function play() {
+      var src = section.getAttribute('data-video-src');
+      if (!src || screen.classList.contains('is-playing')) return;
+      var el;
+      if (/\.(mp4|webm|ogg)(\?|$)/i.test(src)) {
+        el = document.createElement('video');
+        el.src = src; el.controls = true; el.autoplay = true; el.playsInline = true;
+      } else {
+        el = document.createElement('iframe');
+        el.src = src + (src.indexOf('?') > -1 ? '&' : '?') + 'autoplay=1';
+        el.allow = 'autoplay; fullscreen; picture-in-picture';
+        el.setAttribute('allowfullscreen', '');
+      }
+      screen.classList.add('is-playing');
+      screen.appendChild(el);
+    }
+    screen.addEventListener('click', play);
+    screen.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+  })();
+  </script>
+</section>
+<section style="padding: 0 0 20px; position: relative; background: oklch(0.98 0.004 80);">
     <div style="max-width: 1280px; margin: 0 auto; padding: 0 40px;">
       <div style="display: flex; align-items: center; gap: 40px; border-top: 1px solid oklch(0.2 0.006 80 / .08); border-bottom: 1px solid oklch(0.2 0.006 80 / .08); padding: 28px 0;">
         <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(0.62 0.01 80); white-space: nowrap;">Systems we've shipped</span>
@@ -5589,10 +5681,10 @@ document.addEventListener('click', function(ev){
       var near = (mx * mx + my * my) < (pullDist * pullDist);
       ctx.beginPath();
       ctx.fillStyle = p.accent
-        ? 'rgba(75, 99, 240, 0.80)'
+        ? 'rgba(75, 99, 240, 0.6)'
         : near
-          ? 'rgba(113, 134, 255, 0.85)'
-          : 'rgba(38, 35, 32, 0.60)';
+          ? 'rgba(113, 134, 255, 0.6)'
+          : 'rgba(38, 35, 32, 0.5)';
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
     }
@@ -6049,4 +6141,21 @@ document.addEventListener('click', function(ev){
 })();
 </script>
 
+<style id="agent-cards-compact">
+  @media (min-width: 901px) {
+    .hero-agents-frame { margin-top: -30px !important; }
+    [data-hero-agents] .agent-card-wrap { width: clamp(175px, 15.5vw, 200px) !important; min-width: clamp(175px, 15.5vw, 200px) !important; flex: 0 0 clamp(175px, 15.5vw, 200px) !important; }
+    [data-hero-agents] .agent-card-wrap, [data-hero-agents] .agent-card-wrap > .agent-card-inner { min-height: 0 !important; height: auto !important; }
+    [data-hero-agents] .agent-card-wrap > .agent-card-inner > div:first-child { line-height: 1.3 !important; }
+    [data-hero-agents] .agent-card-wrap [style*="padding: 10px 12px 9px"] { padding: 9px 11px 9px !important; border-radius: 18px !important; }
+    [data-hero-agents] .agent-card-wrap [style*="width: 22px; height: 22px"] { width: 22px !important; height: 22px !important; }
+    [data-hero-agents] .agent-card-wrap [style*="font-size: 13px; font-weight: 600"] { font-size: 13.5px !important; line-height: 1.2 !important; }
+    [data-hero-agents] .agent-card-wrap [style*="font-size: 11px; font-weight: 700"] { font-size: 11.5px !important; line-height: 1.2 !important; }
+    [data-hero-agents] .agent-card-wrap [style*="font-size: 11px; letter-spacing: -0.006em"] { font-size: 11.5px !important; line-height: 1.3 !important; }
+  }
+  section#top { align-items: flex-start !important; padding-top: 72px !important; }
+</style>
+<style id="inter-display">
+  * { font-optical-sizing: auto !important; }
+</style>
 </body></html>
