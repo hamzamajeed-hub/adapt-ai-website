@@ -1994,7 +1994,7 @@
           }, 2200);
         })();
       </script>
-      <div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; justify-items: center; margin-top: 40px;">
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; justify-items: center; margin-top: 40px;margin-bottom: 32px;">
         <p data-reveal="" data-delay="140" style="margin: 0; font-size: 20px; line-height: 1.55; color: oklch(0.45 0.01 80); letter-spacing: -0.015em; max-width: 560px; text-wrap: balance; font-weight: 600;">
           We build intelligent AI systems that help businesses work smarter, move faster, and scale further.
         </p>
@@ -2014,7 +2014,7 @@
         <div style="font-size: 20px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.14; color: oklch(0.2 0.006 80);">Test Our <span style="display: inline-block;">Agents</span></div>
         <div style="width: 26px; height: 1.5px; background: oklch(0.6 0.19 260 / .4); margin: 7px auto 0; border-radius: 2px;"></div>
       </div>
-      <div data-hero-agents="" style="position: relative; width: 100%; height: 440px; overflow: hidden;">
+      <div data-hero-agents="" style="position: relative; width: 100%; height: 440px; overflow: hidden;margin-top: 12px;">
         <svg viewBox="0 0 460 440" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;">
           <g stroke="oklch(0.6 0.19 260 / .16)" stroke-width="1" stroke-dasharray="5 7" fill="none"><path d="M230 200 L230 92"></path><path d="M230 200 L118 161"></path><path d="M230 200 L342 148"></path><path d="M230 200 L118 259"></path><path d="M230 200 L342 249"></path><path d="M230 200 L161 337"></path><path d="M230 200 L299 337"></path></g>
           <g fill="oklch(0.6 0.19 260 / .25)"><circle cx="230" cy="92" r="2"></circle><circle cx="118" cy="161" r="2"></circle><circle cx="342" cy="148" r="2"></circle><circle cx="118" cy="259" r="2"></circle><circle cx="342" cy="249" r="2"></circle><circle cx="161" cy="337" r="2"></circle><circle cx="299" cy="337" r="2"></circle></g>
@@ -5623,7 +5623,7 @@ document.addEventListener('click', function(ev){
 
     var linkDist = isMob ? Math.max(90, w * 0.18) : Math.max(110, w * 0.10);
     var linkDist2 = linkDist * linkDist;
-    var lineAlpha = isMob ? 0.16 : 0.264;
+    var lineAlpha = isMob ? 0.152 : 0.251;
     var pullDist = isMob ? 80 : 140;
 
     ctx.clearRect(0, 0, w, h);
@@ -5681,10 +5681,10 @@ document.addEventListener('click', function(ev){
       var near = (mx * mx + my * my) < (pullDist * pullDist);
       ctx.beginPath();
       ctx.fillStyle = p.accent
-        ? 'rgba(75, 99, 240, 0.46)'
+        ? 'rgba(75, 99, 240, 0.437)'
         : near
-          ? 'rgba(113, 134, 255, 0.46)'
-          : 'rgba(38, 35, 32, 0.29)';
+          ? 'rgba(113, 134, 255, 0.437)'
+          : 'rgba(38, 35, 32, 0.276)';
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
     }
