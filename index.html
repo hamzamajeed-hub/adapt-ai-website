@@ -3407,6 +3407,9 @@
       <div style="max-width: 900px;">
         <h2 data-reveal="" style="margin: 0; font-size: clamp(44px, 6.4vw, 104px); line-height: 0.96; letter-spacing: -0.045em; font-weight: 500; color: oklch(0.98 0.004 80); text-wrap: balance;">The future belongs to those who adapt.</h2>
         <p data-reveal="" data-delay="100" style="margin: 34px 0 0; font-size: 19px; line-height: 1.55; color: oklch(0.9 0.028 258); letter-spacing: -0.015em; max-width: 48ch;">Start the conversation and see how far AI can take your business.</p>
+        <div data-reveal="" data-delay="160" style="margin-top: 36px; max-width: 900px; background: #fff; border-radius: 16px; overflow: hidden;">
+          <iframe src="https://cal.com/addapt-nvowiw/30min" title="Book a discovery call" style="width: 100%; height: 680px; border: 0; display: block;"></iframe>
+        </div>
         <div data-reveal="" data-delay="180" style="margin-top: 46px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
           <a href="#contact" sc-camel-on-click="{{ openBook }}" style="background: oklch(0.6 0.19 260); color: oklch(0.98 0.004 80); font-size: 16px; font-weight: 500; padding: 17px 32px; border-radius: 999px; letter-spacing: -0.015em; cursor: pointer; transition: transform .4s cubic-bezier(.2,.8,.2,1), background .4s ease, box-shadow .4s ease;" style-hover="background: oklch(0.68 0.19 260); color: oklch(0.98 0.004 80); transform: translateY(-3px); box-shadow: 0 10px 24px oklch(0.6 0.19 260 / .35);">Book a call</a>
           <a href="#solutions" style="border: 1px solid oklch(0.95 0.02 258 / .45); color: oklch(0.98 0.004 80); font-size: 16px; font-weight: 500; padding: 17px 32px; border-radius: 999px; letter-spacing: -0.015em; transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .4s ease;" style-hover="border-color: oklch(0.98 0.004 80); color: oklch(0.98 0.004 80); transform: translateY(-3px);">See what we do</a>
@@ -3866,9 +3869,9 @@ class Component extends DCLogic {
     { name: "Olivia", blurb: "Establishes budget, timeline and authority in a natural conversation, so your team starts each day with a ranked list.", role: "AI Lead Qualifier", hue: 242,
       greet: "Olivia speaking. I find out who's serious before your team spends a minute on them.",
       lines: ["Budget, timeline, authority — I establish all three in a natural conversation.", "Qualified leads reach your calendar; the rest stay nurtured.", "You start each morning with a ranked list instead of a full inbox."] },
-    { name: "Maya", blurb: "Greets every caller, routes them to the right person and takes proper messages — your front desk that never steps away.", role: "AI Receptionist", hue: 276,
-      greet: "Hello, I'm Maya — your front desk that never steps away. How can I help today?",
-      lines: ["I greet callers, route them to the right person and take messages properly.", "Out of hours I still answer, so nothing reaches voicemail.", "Your team gets a clean summary of every call that came in."] },
+    { name: "Maya", blurb: "Answers every call, finds a time that works and books a discovery call — your booking desk that never sleeps.", role: "AI Receptionist", hue: 276,
+      greet: "Hi, this is Maya from Addapt AI. Want to book a discovery call about an AI system for your business?",
+      lines: ["I find out what you need, check open slots and book your call.", "I only book discovery calls. I can't quote prices or timelines.", "Every booking lands on the calendar with the caller's details."] },
   ];
 
   static LIVE = {
@@ -3878,7 +3881,7 @@ class Component extends DCLogic {
     Hana:   { state: "Screening", who: "243 applications", doing: "Ranking candidates", time: "02:06", steps: ["Resumes parsed", "18 shortlisted", "Invites sent"] },
     Noah:   { state: "Live chat", who: "Ticket #4821", doing: "Resolving refund query", time: "00:51", steps: ["Order history pulled", "Policy checked", "Reply sent"] },
     Olivia: { state: "Live call", who: "Talking to Mark Ellis", doing: "Qualifying budget", time: "00:33", steps: ["Intent scored", "Budget confirmed", "Routed to sales"] },
-    Maya:   { state: "Live call", who: "Incoming: +44 7700", doing: "Routing to accounts", time: "00:17", steps: ["Caller identified", "Reason captured", "Transfer ready"] },
+    Maya:   { state: "Live call", who: "Incoming: +44 7700", doing: "Booking a discovery call", time: "00:17", steps: ["Caller identified", "Slot checked", "Booking confirmed"] },
   };
 
   agentVals() {
@@ -4479,7 +4482,7 @@ class Component extends DCLogic {
         : "That's more Hana's area — she handles resume screening. I can hand you over, or keep going here.";
     }
     if (has("book", "demo", "meeting", "sales") || /talk to|speak to|book a call/.test(raw)) {
-      return "Let's do that — use the Book a call button and pick a slot that suits you. Someone from the team will be on the other end.";
+      return "Let's do that — pick a slot here: https://cal.com/addapt-nvowiw/30min, or tap Talk to Maya to book with her by voice. Someone from the team will be on the other end.";
     }
     if (has("how", "work", "works", "explain", "process") || /does it|do you do/.test(raw)) {
       const i = ((this.asked = (this.asked || 0) + 1) - 1) % a.lines.length;
@@ -5814,9 +5817,9 @@ document.addEventListener('click', function(ev){
       greet: "Olivia speaking. I find out who's serious before your team spends a minute on them.",
       lines: ["Budget, timeline, authority — I establish all three in a natural conversation.", "Qualified leads reach your calendar; the rest stay nurtured.", "You start each morning with a ranked list instead of a full inbox."] },
     { name: "Maya", role: "AI Receptionist", hue: 276, mode: "voice",
-      blurb: "Greets every caller, routes them to the right person and takes proper messages — your front desk that never steps away.",
-      greet: "Hello, I'm Maya — your front desk that never steps away. How can I help today?",
-      lines: ["I greet callers, route them to the right person and take messages properly.", "Out of hours I still answer, so nothing reaches voicemail.", "Your team gets a clean summary of every call that came in."] }
+      blurb: "Answers every call, finds a time that works and books a discovery call — your booking desk that never sleeps.",
+      greet: "Hi, this is Maya from Addapt AI. Want to book a discovery call about an AI system for your business?",
+      lines: ["I find out what you need, check open slots and book your call.", "I only book discovery calls. I can't quote prices or timelines.", "Every booking lands on the calendar with the caller's details."] }
   ];
   AGENTS.forEach(function (a, i) { a._i = i; });
 
@@ -5847,7 +5850,7 @@ document.addEventListener('click', function(ev){
     if (has("human", "humans", "team", "people", "replace", "job", "jobs", "staff")) return "I'm not here to replace your team — I take the repetitive work so they can spend their time on the conversations that need a person.";
     if (has("language", "languages", "english", "spanish", "french", "urdu", "arabic", "accent")) return "I can hold a conversation in most major languages, and match the tone your brand uses.";
     if (has("candidate", "resume", "cv", "applicant", "shortlist", "hire", "hiring", "interview", "reject", "rejected", "top")) return a.name === "Hana" ? "I score each applicant against the role's real requirements, then show you the ranked shortlist with the reasoning behind every placement." : "That's more Hana's area — she handles resume screening. I can hand you over, or keep going here.";
-    if (has("book", "demo", "meeting", "sales") || /talk to|speak to|book a call/.test(raw)) return "Let's do that — use the Book a call button and pick a slot that suits you. Someone from the team will be on the other end.";
+    if (has("book", "demo", "meeting", "sales") || /talk to|speak to|book a call/.test(raw)) return "Let's do that — pick a slot here: https://cal.com/addapt-nvowiw/30min, or tap Talk to Maya to book with her by voice. Someone from the team will be on the other end.";
     if (has("how", "work", "works", "explain", "process") || /does it|do you do/.test(raw)) { var i = (asked++) % a.lines.length; return a.lines[i]; }
     if (has("what", "which", "help") || /can you|do you|are you able/.test(raw)) return a.blurb + " What part of that matters most for you?";
     var k = (asked++) % a.lines.length; return "Good question. " + a.lines[k];
@@ -6174,4 +6177,24 @@ document.addEventListener('click', function(ev){
 <style id="inter-display">
   * { font-optical-sizing: auto !important; }
 </style>
+<script id="book-link">
+(function () {
+  var BOOK_URL = "https://cal.com/addapt-nvowiw/30min";
+  window.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("button, a") : null;
+    if (!el) return;
+    var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (!/^Book a call/i.test(txt)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    window.open(BOOK_URL, "_blank", "noopener");
+  }, true);
+})();
+</script>
+<script src="https://dashboard.retellai.com/retell-widget-v2.js"
+  data-voice-public-key="public_key_d8490c3e2005a083e2ba4"
+  data-voice-agent-id="agent_2312d93861787f31d9b36564b9"
+  data-title="Talk to Maya"
+  data-fab-text="Talk to Maya"></script>
 </body></html>
