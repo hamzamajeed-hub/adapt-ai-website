@@ -6231,7 +6231,7 @@ import { RetellClient } from "https://cdn.jsdelivr.net/npm/retell-client-js-sdk@
         '<div id="maya-call-status">Connecting</div>' +
         '<div id="maya-call-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>' +
         '<div id="maya-call-transcript">' + GREETING + '</div>' +
-        '<div id="maya-call-row"><div class="m-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="#111"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" stroke="#111" stroke-width="2" stroke-linecap="round"/><path d="M12 17.5v3.5" stroke="#111" stroke-width="2" stroke-linecap="round"/><path d="M8.5 21.5h7" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></div><div class="m-input">Type a message...</div></div>' +
+        '<div id="maya-call-row"><div class="m-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="#111"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" stroke="#111" stroke-width="2" stroke-linecap="round"/><path d="M12 17.5v3.5" stroke="#111" stroke-width="2" stroke-linecap="round"/><path d="M8.5 21.5h7" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></div><div class="m-input">Speak to Maya...</div></div>' +
         '<button id="maya-call-end">End call</button>' +
       '</div>';
     document.body.appendChild(overlay);
@@ -6262,6 +6262,7 @@ import { RetellClient } from "https://cdn.jsdelivr.net/npm/retell-client-js-sdk@
     e.stopImmediatePropagation();
     if (session) { endCall(); return; }
     showCall();
+    var pollT = null;
     try {
       session = client.createWebCall({
         agent_id: AGENT_ID,
@@ -6274,6 +6275,10 @@ import { RetellClient } from "https://cdn.jsdelivr.net/npm/retell-client-js-sdk@
           onError: function (err) { console.error("Maya error", err); setText("maya-call-status", "Error"); }
         }
       });
+      pollT = setInterval(function () {
+        if (!session) { clearInterval(pollT); return; }
+        try { renderTranscript(session.transcript); } catch (err) {}
+      }, 1000);
     } catch (err) {
       console.error("Could not start Maya", err);
       setText("maya-call-status", "Error");
