@@ -6213,8 +6213,11 @@ import { RetellClient } from "https://cdn.jsdelivr.net/npm/retell-client-js-sdk@
 (function () {
   var PUBLIC_KEY = "public_key_d8490c3e2005a083e2ba4";
   var AGENT_ID = "agent_2312d93861787f31d9b36564b9";
+  var GREETING = "Hi, this is Maya from Addapt AI. Want to book a discovery call about an AI system for your business?";
   var client = new RetellClient({ key: PUBLIC_KEY });
-  var active = false, overlay = null;
+  var session = null, overlay = null;
+
+  function setText(id, text) { var el = overlay && overlay.querySelector("#" + id); if (el) el.textContent = text; }
 
   function showCall() {
     overlay = document.createElement("div");
@@ -6225,9 +6228,9 @@ import { RetellClient } from "https://cdn.jsdelivr.net/npm/retell-client-js-sdk@
         '<div id="maya-call-avatar">M</div>' +
         '<h3 id="maya-call-name">Maya</h3>' +
         '<p id="maya-call-role">AI Receptionist</p>' +
-        '<div id="maya-call-status">Live</div>' +
+        '<div id="maya-call-status">Connecting</div>' +
         '<div id="maya-call-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>' +
-        '<div id="maya-call-transcript">Hi, this is Maya from Addapt AI. Want to book a discovery call about an AI system for your business?</div>' +
+        '<div id="maya-call-transcript">' + GREETING + '</div>' +
         '<div id="maya-call-row"><div class="m-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="#111"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" stroke="#111" stroke-width="2" stroke-linecap="round"/><path d="M12 17.5v3.5" stroke="#111" stroke-width="2" stroke-linecap="round"/><path d="M8.5 21.5h7" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></div><div class="m-input">Type a message...</div></div>' +
         '<button id="maya-call-end">End call</button>' +
       '</div>';
@@ -6236,13 +6239,20 @@ import { RetellClient } from "https://cdn.jsdelivr.net/npm/retell-client-js-sdk@
     overlay.querySelector("#maya-call-end").addEventListener("click", endCall);
   }
 
+  function renderTranscript(list) {
+    var agentLines = (list || []).filter(function (u) { return u.role === "agent" && u.content; });
+    var last = agentLines.length ? agentLines[agentLines.length - 1].content : GREETING;
+    setText("maya-call-transcript", last);
+  }
+
   function endCall() {
-    try { client.stopCall(); } catch (err) {}
-    active = false;
+    var s = session; session = null;
+    try { if (s) s.end().catch(function () {}); } catch (err) {}
+    try { if (s && typeof s.disconnect === "function") s.disconnect(); } catch (err) {}
     if (overlay) { overlay.remove(); overlay = null; }
   }
 
-  window.addEventListener("click", async function (e) {
+  window.addEventListener("click", function (e) {
     var card = e.target && e.target.closest ? e.target.closest(".agent-card-wrap") : null;
     if (!card) return;
     var txt = card.textContent || "";
@@ -6250,14 +6260,23 @@ import { RetellClient } from "https://cdn.jsdelivr.net/npm/retell-client-js-sdk@
     e.preventDefault();
     e.stopPropagation();
     e.stopImmediatePropagation();
-    if (active) { endCall(); return; }
+    if (session) { endCall(); return; }
+    showCall();
     try {
-      active = true;
-      await client.createWebCall({ agent_id: AGENT_ID });
-      showCall();
+      session = client.createWebCall({
+        agent_id: AGENT_ID,
+        hooks: {
+          onStatus: function (st) { setText("maya-call-status", st === "live" ? "Live" : st === "ended" ? "Ended" : "Connecting"); },
+          onTranscript: function (t) { renderTranscript(t); },
+          onAgentStartTalking: function () { setText("maya-call-status", "Speaking"); },
+          onAgentStopTalking: function () { setText("maya-call-status", "Live"); },
+          onEnd: function () { session = null; setText("maya-call-status", "Ended"); },
+          onError: function (err) { console.error("Maya error", err); setText("maya-call-status", "Error"); }
+        }
+      });
     } catch (err) {
-      active = false;
       console.error("Could not start Maya", err);
+      setText("maya-call-status", "Error");
     }
   }, true);
 })();
