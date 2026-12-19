@@ -3407,9 +3407,6 @@
       <div style="max-width: 900px;">
         <h2 data-reveal="" style="margin: 0; font-size: clamp(44px, 6.4vw, 104px); line-height: 0.96; letter-spacing: -0.045em; font-weight: 500; color: oklch(0.98 0.004 80); text-wrap: balance;">The future belongs to those who adapt.</h2>
         <p data-reveal="" data-delay="100" style="margin: 34px 0 0; font-size: 19px; line-height: 1.55; color: oklch(0.9 0.028 258); letter-spacing: -0.015em; max-width: 48ch;">Start the conversation and see how far AI can take your business.</p>
-        <div data-reveal="" data-delay="160" style="margin-top: 36px; max-width: 900px; background: #fff; border-radius: 16px; overflow: hidden;">
-          <iframe src="https://cal.com/addapt-nvowiw/30min" title="Book a discovery call" style="width: 100%; height: 680px; border: 0; display: block;"></iframe>
-        </div>
         <div data-reveal="" data-delay="180" style="margin-top: 46px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
           <a href="#contact" sc-camel-on-click="{{ openBook }}" style="background: oklch(0.6 0.19 260); color: oklch(0.98 0.004 80); font-size: 16px; font-weight: 500; padding: 17px 32px; border-radius: 999px; letter-spacing: -0.015em; cursor: pointer; transition: transform .4s cubic-bezier(.2,.8,.2,1), background .4s ease, box-shadow .4s ease;" style-hover="background: oklch(0.68 0.19 260); color: oklch(0.98 0.004 80); transform: translateY(-3px); box-shadow: 0 10px 24px oklch(0.6 0.19 260 / .35);">Book a call</a>
           <a href="#solutions" style="border: 1px solid oklch(0.95 0.02 258 / .45); color: oklch(0.98 0.004 80); font-size: 16px; font-weight: 500; padding: 17px 32px; border-radius: 999px; letter-spacing: -0.015em; transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .4s ease;" style-hover="border-color: oklch(0.98 0.004 80); color: oklch(0.98 0.004 80); transform: translateY(-3px);">See what we do</a>
@@ -6214,7 +6211,7 @@ import { RetellClient } from "https://cdn.jsdelivr.net/npm/retell-client-js-sdk@
     if (active) { try { client.stopCall(); } catch (err) {} active = false; return; }
     try {
       active = true;
-      await client.createWebCall({ agentId: AGENT_ID });
+      await client.createWebCall({ agent_id: AGENT_ID });
     } catch (err) {
       active = false;
       console.error("Could not start Maya", err);
