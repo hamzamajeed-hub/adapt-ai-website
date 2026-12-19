@@ -6189,6 +6189,103 @@ document.addEventListener('click', function(ev){
   }, true);
 })();
 </script>
+<style id="emma-call-style">
+  #emma-call-overlay { position: fixed; inset: 0; z-index: 99999; background: rgba(15,23,42,.45); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: Inter, system-ui, sans-serif; }
+  #emma-call-box { position: relative; width: 100%; max-width: 380px; background: linear-gradient(180deg, #f3f0ff 0%, #fdfcfb 45%); border-radius: 26px; box-shadow: 0 30px 80px rgba(0,0,0,.3); padding: 36px 28px 26px; text-align: center; color: #111; }
+  #emma-call-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; font-size: 20px; cursor: pointer; color: #374151; }
+  #emma-call-avatar { display: inline-flex; align-items: center; justify-content: center; width: 96px; height: 52px; border-radius: 999px; background: linear-gradient(135deg, #7c3aed, #a78bfa); color: #fff; font-size: 24px; font-weight: 700; box-shadow: 0 10px 30px rgba(124,58,237,.35); }
+  #emma-call-name { margin: 18px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+  #emma-call-role { margin: 6px 0 0; font-size: 15px; color: #7c3aed; }
+  #emma-call-status { margin-top: 14px; font-size: 12px; letter-spacing: .18em; color: #7c3aed; text-transform: uppercase; }
+  #emma-call-wave { display: flex; justify-content: center; align-items: center; gap: 5px; height: 28px; margin: 14px 0 12px; }
+  #emma-call-wave span { width: 4px; height: 8px; border-radius: 4px; background: #7c3aed; opacity: .7; animation: emmaWave 1.1s ease-in-out infinite; }
+  #emma-call-wave span:nth-child(2n) { animation-delay: .2s; }
+  #emma-call-wave span:nth-child(3n) { animation-delay: .4s; height: 16px; }
+  @keyframes emmaWave { 0%,100% { transform: scaleY(.5); } 50% { transform: scaleY(1.6); } }
+  #emma-call-transcript { text-align: left; background: #fff; border: 1px solid #e0e0ff; border-radius: 16px; padding: 14px 16px; font-size: 15px; line-height: 1.5; color: #111; min-height: 80px; }
+  #emma-call-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  #emma-call-row .e-circle { width: 48px; height: 48px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; display: flex; align-items: center; justify-content: center; color: #374151; flex: 0 0 auto; }
+  #emma-call-row .e-input { flex: 1; height: 48px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; padding: 0 18px; font-size: 14px; color: #9ca3af; display: flex; align-items: center; }
+  #emma-call-end { margin-top: 18px; width: 100%; height: 52px; border: 0; border-radius: 999px; background: #dc2626; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+</style>
+<script type="module" id="emma-card-call">
+import { RetellClient } from "https://cdn.jsdelivr.net/npm/retell-client-js-sdk@3/+esm";
+(function () {
+  var PUBLIC_KEY = "public_key_b1fe396fd8526827c000f";
+  var AGENT_ID = "agent_91e8527b12d117f7cd67c0e5ab";
+  var GREETING = "Hi, I\u2019m Emma from Addapt AI. I\u2019d love to learn about your business and get you booked for a discovery call.";
+  var client = new RetellClient({ key: PUBLIC_KEY });
+  var session = null, overlay = null;
+
+  function setText(id, text) { var el = overlay && overlay.querySelector("#" + id); if (el) el.textContent = text; }
+
+  function showCall() {
+    overlay = document.createElement("div");
+    overlay.id = "emma-call-overlay";
+    overlay.innerHTML =
+      '<div id="emma-call-box">' +
+        '<button id="emma-call-close" aria-label="Close">&times;</button>' +
+        '<div id="emma-call-avatar">E</div>' +
+        '<h3 id="emma-call-name">Emma</h3>' +
+        '<p id="emma-call-role">AI Appointment Setter</p>' +
+        '<div id="emma-call-status">Connecting</div>' +
+        '<div id="emma-call-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>' +
+        '<div id="emma-call-transcript">' + GREETING + '</div>' +
+        '<div id="emma-call-row"><div class="e-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="#111"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" stroke="#111" stroke-width="2" stroke-linecap="round"/><path d="M12 17.5v3.5" stroke="#111" stroke-width="2" stroke-linecap="round"/><path d="M8.5 21.5h7" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></div><div class="e-input">Speak to Emma...</div></div>' +
+        '<button id="emma-call-end">End call</button>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    overlay.querySelector("#emma-call-close").addEventListener("click", endCall);
+    overlay.querySelector("#emma-call-end").addEventListener("click", endCall);
+  }
+
+  function renderTranscript(list) {
+    var agentLines = (list || []).filter(function (u) { return u.role === "agent" && u.content; });
+    var last = agentLines.length ? agentLines[agentLines.length - 1].content : GREETING;
+    setText("emma-call-transcript", last);
+  }
+
+  function endCall() {
+    var s = session; session = null;
+    try { if (s) s.end().catch(function () {}); } catch (err) {}
+    try { if (s && typeof s.disconnect === "function") s.disconnect(); } catch (err) {}
+    if (overlay) { overlay.remove(); overlay = null; }
+  }
+
+  window.addEventListener("click", function (e) {
+    var card = e.target && e.target.closest ? e.target.closest(".agent-card-wrap") : null;
+    if (!card) return;
+    var txt = card.textContent || "";
+    if (!/Emma/.test(txt) || !/AI Appointment Setter/.test(txt)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    if (session) { endCall(); return; }
+    showCall();
+    var pollT = null;
+    try {
+      session = client.createWebCall({
+        agent_id: AGENT_ID,
+        hooks: {
+          onStatus: function (st) { setText("emma-call-status", st === "live" ? "Live" : st === "ended" ? "Ended" : "Connecting"); },
+          onTranscript: function (t) { renderTranscript(t); },
+          onAgentStartTalking: function () { setText("emma-call-status", "Speaking"); },
+          onAgentStopTalking: function () { setText("emma-call-status", "Live"); },
+          onEnd: function () { session = null; setText("emma-call-status", "Ended"); },
+          onError: function (err) { console.error("Emma error", err); setText("emma-call-status", "Error"); }
+        }
+      });
+      pollT = setInterval(function () {
+        if (!session) { clearInterval(pollT); return; }
+        try { renderTranscript(session.transcript); } catch (err) {}
+      }, 1000);
+    } catch (err) {
+      console.error("Could not start Emma", err);
+      setText("emma-call-status", "Error");
+    }
+  }, true);
+})();
+</script>
 <style id="maya-call-style">
   #maya-call-overlay { position: fixed; inset: 0; z-index: 99999; background: rgba(15,23,42,.45); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: Inter, system-ui, sans-serif; }
   #maya-call-box { position: relative; width: 100%; max-width: 380px; background: linear-gradient(180deg, #f5f8ff 0%, #fdfcfb 45%); border-radius: 26px; box-shadow: 0 30px 80px rgba(0,0,0,.3); padding: 36px 28px 26px; text-align: center; color: #111; }
