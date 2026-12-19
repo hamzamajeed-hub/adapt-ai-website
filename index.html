@@ -6192,9 +6192,34 @@ document.addEventListener('click', function(ev){
   }, true);
 })();
 </script>
-<script id="retell-widget" src="https://dashboard.retellai.com/retell-widget-v2.js"
-  data-voice-public-key="public_key_d8490c3e2005a083e2ba4"
-  data-voice-agent-id="agent_2312d93861787f31d9b36564b9"
-  data-title="Talk to Maya"
-  data-fab-text="Talk to Maya"></script>
+<script type="module" id="maya-card-call">
+import { RetellClient } from "https://cdn.jsdelivr.net/npm/retell-client-js-sdk@3/+esm";
+(function () {
+  var PUBLIC_KEY = "public_key_d8490c3e2005a083e2ba4";
+  var AGENT_ID = "agent_2312d93861787f31d9b36564b9";
+  var client = new RetellClient({ key: PUBLIC_KEY });
+  var active = false;
+  if (typeof client.on === "function") {
+    client.on("call_ended", function () { active = false; });
+    client.on("error", function (err) { console.error("Maya call error", err); active = false; });
+  }
+  window.addEventListener("click", async function (e) {
+    var card = e.target && e.target.closest ? e.target.closest(".agent-card-wrap") : null;
+    if (!card) return;
+    var txt = card.textContent || "";
+    if (!/Maya/.test(txt) || !/AI Receptionist/.test(txt)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    if (active) { try { client.stopCall(); } catch (err) {} active = false; return; }
+    try {
+      active = true;
+      await client.createWebCall({ agentId: AGENT_ID });
+    } catch (err) {
+      active = false;
+      console.error("Could not start Maya", err);
+    }
+  }, true);
+})();
+</script>
 </body></html>
