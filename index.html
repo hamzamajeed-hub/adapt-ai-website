@@ -6189,6 +6189,200 @@ document.addEventListener('click', function(ev){
   }, true);
 })();
 </script>
+<style id="olivia-call-style">
+  #olivia-call-overlay { position: fixed; inset: 0; z-index: 99999; background: rgba(15,23,42,.45); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: Inter, system-ui, sans-serif; }
+  #olivia-call-box { position: relative; width: 100%; max-width: 380px; background: linear-gradient(180deg, #ecfdf5 0%, #fdfcfb 45%); border-radius: 26px; box-shadow: 0 30px 80px rgba(0,0,0,.3); padding: 36px 28px 26px; text-align: center; color: #111; }
+  #olivia-call-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; font-size: 20px; cursor: pointer; color: #374151; }
+  #olivia-call-avatar { display: inline-flex; align-items: center; justify-content: center; width: 96px; height: 52px; border-radius: 999px; background: linear-gradient(135deg, #16a34a, #4ade80); color: #fff; font-size: 24px; font-weight: 700; box-shadow: 0 10px 30px rgba(22,163,74,.35); }
+  #olivia-call-name { margin: 18px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+  #olivia-call-role { margin: 6px 0 0; font-size: 15px; color: #16a34a; }
+  #olivia-call-status { margin-top: 14px; font-size: 12px; letter-spacing: .18em; color: #16a34a; text-transform: uppercase; }
+  #olivia-call-wave { display: flex; justify-content: center; align-items: center; gap: 5px; height: 28px; margin: 14px 0 12px; }
+  #olivia-call-wave span { width: 4px; height: 8px; border-radius: 4px; background: #16a34a; opacity: .7; animation: oliviaWave 1.1s ease-in-out infinite; }
+  #olivia-call-wave span:nth-child(2n) { animation-delay: .2s; }
+  #olivia-call-wave span:nth-child(3n) { animation-delay: .4s; height: 16px; }
+  @keyframes oliviaWave { 0%,100% { transform: scaleY(.5); } 50% { transform: scaleY(1.6); } }
+  #olivia-call-transcript { text-align: left; background: #fff; border: 1px solid #bbf7d0; border-radius: 16px; padding: 14px 16px; font-size: 15px; line-height: 1.5; color: #111; min-height: 80px; }
+  #olivia-call-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  #olivia-call-row .o-circle { width: 48px; height: 48px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; display: flex; align-items: center; justify-content: center; color: #374151; flex: 0 0 auto; }
+  #olivia-call-row .o-input { flex: 1; height: 48px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; padding: 0 18px; font-size: 14px; color: #9ca3af; display: flex; align-items: center; }
+  #olivia-call-end { margin-top: 18px; width: 100%; height: 52px; border: 0; border-radius: 999px; background: #dc2626; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+</style>
+<script type="module" id="olivia-card-call">
+import { RetellClient } from "https://cdn.jsdelivr.net/npm/retell-client-js-sdk@3/+esm";
+(function () {
+  var PUBLIC_KEY = "public_key_b624b516e0d8c9cabcbcd";
+  var AGENT_ID = "agent_8937ac64eaf0c91a260bd4faac";
+  var GREETING = "Olivia speaking. I find out who\u2019s serious before your team spends a minute on them.";
+  var client = new RetellClient({ key: PUBLIC_KEY });
+  var session = null, overlay = null;
+
+  function setText(id, text) { var el = overlay && overlay.querySelector("#" + id); if (el) el.textContent = text; }
+
+  function showCall() {
+    overlay = document.createElement("div");
+    overlay.id = "olivia-call-overlay";
+    overlay.innerHTML =
+      '<div id="olivia-call-box">' +
+        '<button id="olivia-call-close" aria-label="Close">&times;</button>' +
+        '<div id="olivia-call-avatar">O</div>' +
+        '<h3 id="olivia-call-name">Olivia</h3>' +
+        '<p id="olivia-call-role">AI Lead Qualifier</p>' +
+        '<div id="olivia-call-status">Connecting</div>' +
+        '<div id="olivia-call-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>' +
+        '<div id="olivia-call-transcript">' + GREETING + '</div>' +
+        '<div id="olivia-call-row"><div class="o-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="#111"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" stroke="#111" stroke-width="2" stroke-linecap="round"/><path d="M12 17.5v3.5" stroke="#111" stroke-width="2" stroke-linecap="round"/><path d="M8.5 21.5h7" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></div><div class="o-input">Speak to Olivia...</div></div>' +
+        '<button id="olivia-call-end">End call</button>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    overlay.querySelector("#olivia-call-close").addEventListener("click", endCall);
+    overlay.querySelector("#olivia-call-end").addEventListener("click", endCall);
+  }
+
+  function renderTranscript(list) {
+    var agentLines = (list || []).filter(function (u) { return u.role === "agent" && u.content; });
+    var last = agentLines.length ? agentLines[agentLines.length - 1].content : GREETING;
+    setText("olivia-call-transcript", last);
+  }
+
+  function endCall() {
+    var s = session; session = null;
+    try { if (s) s.end().catch(function () {}); } catch (err) {}
+    try { if (s && typeof s.disconnect === "function") s.disconnect(); } catch (err) {}
+    if (overlay) { overlay.remove(); overlay = null; }
+  }
+
+  window.addEventListener("click", function (e) {
+    var card = e.target && e.target.closest ? e.target.closest(".agent-card-wrap") : null;
+    if (!card) return;
+    var txt = card.textContent || "";
+    if (!/Olivia/.test(txt) || !/AI Lead Qualifier/.test(txt)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    if (session) { endCall(); return; }
+    showCall();
+    var pollT = null;
+    try {
+      session = client.createWebCall({
+        agent_id: AGENT_ID,
+        hooks: {
+          onStatus: function (st) { setText("olivia-call-status", st === "live" ? "Live" : st === "ended" ? "Ended" : "Connecting"); },
+          onTranscript: function (t) { renderTranscript(t); },
+          onAgentStartTalking: function () { setText("olivia-call-status", "Speaking"); },
+          onAgentStopTalking: function () { setText("olivia-call-status", "Live"); },
+          onEnd: function () { session = null; setText("olivia-call-status", "Ended"); },
+          onError: function (err) { console.error("Olivia error", err); setText("olivia-call-status", "Error"); }
+        }
+      });
+      pollT = setInterval(function () {
+        if (!session) { clearInterval(pollT); return; }
+        try { renderTranscript(session.transcript); } catch (err) {}
+      }, 1000);
+    } catch (err) {
+      console.error("Could not start Olivia", err);
+      setText("olivia-call-status", "Error");
+    }
+  }, true);
+})();
+</script>
+<style id="noah-call-style">
+  #noah-call-overlay { position: fixed; inset: 0; z-index: 99999; background: rgba(15,23,42,.45); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: Inter, system-ui, sans-serif; }
+  #noah-call-box { position: relative; width: 100%; max-width: 380px; background: linear-gradient(180deg, #eef2ff 0%, #fdfcfb 45%); border-radius: 26px; box-shadow: 0 30px 80px rgba(0,0,0,.3); padding: 36px 28px 26px; text-align: center; color: #111; }
+  #noah-call-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; font-size: 20px; cursor: pointer; color: #374151; }
+  #noah-call-avatar { display: inline-flex; align-items: center; justify-content: center; width: 96px; height: 52px; border-radius: 999px; background: linear-gradient(135deg, #4f46e5, #818cf8); color: #fff; font-size: 24px; font-weight: 700; box-shadow: 0 10px 30px rgba(79,70,229,.35); }
+  #noah-call-name { margin: 18px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+  #noah-call-role { margin: 6px 0 0; font-size: 15px; color: #4f46e5; }
+  #noah-call-status { margin-top: 14px; font-size: 12px; letter-spacing: .18em; color: #4f46e5; text-transform: uppercase; }
+  #noah-call-wave { display: flex; justify-content: center; align-items: center; gap: 5px; height: 28px; margin: 14px 0 12px; }
+  #noah-call-wave span { width: 4px; height: 8px; border-radius: 4px; background: #4f46e5; opacity: .7; animation: noahWave 1.1s ease-in-out infinite; }
+  #noah-call-wave span:nth-child(2n) { animation-delay: .2s; }
+  #noah-call-wave span:nth-child(3n) { animation-delay: .4s; height: 16px; }
+  @keyframes noahWave { 0%,100% { transform: scaleY(.5); } 50% { transform: scaleY(1.6); } }
+  #noah-call-transcript { text-align: left; background: #fff; border: 1px solid #c7d2fe; border-radius: 16px; padding: 14px 16px; font-size: 15px; line-height: 1.5; color: #111; min-height: 80px; }
+  #noah-call-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  #noah-call-row .n-circle { width: 48px; height: 48px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; display: flex; align-items: center; justify-content: center; color: #374151; flex: 0 0 auto; }
+  #noah-call-row .n-input { flex: 1; height: 48px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; padding: 0 18px; font-size: 14px; color: #9ca3af; display: flex; align-items: center; }
+  #noah-call-end { margin-top: 18px; width: 100%; height: 52px; border: 0; border-radius: 999px; background: #dc2626; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+</style>
+<script type="module" id="noah-card-call">
+import { RetellClient } from "https://cdn.jsdelivr.net/npm/retell-client-js-sdk@3/+esm";
+(function () {
+  var PUBLIC_KEY = "public_key_49e18ab837a151a989a56";
+  var AGENT_ID = "agent_9cb36ef79c7e2f5cf53ecb6c8d";
+  var GREETING = "I\u2019m Noah. I answer support calls and messages around the clock, trained on your own documentation.";
+  var client = new RetellClient({ key: PUBLIC_KEY });
+  var session = null, overlay = null;
+
+  function setText(id, text) { var el = overlay && overlay.querySelector("#" + id); if (el) el.textContent = text; }
+
+  function showCall() {
+    overlay = document.createElement("div");
+    overlay.id = "noah-call-overlay";
+    overlay.innerHTML =
+      '<div id="noah-call-box">' +
+        '<button id="noah-call-close" aria-label="Close">&times;</button>' +
+        '<div id="noah-call-avatar">N</div>' +
+        '<h3 id="noah-call-name">Noah</h3>' +
+        '<p id="noah-call-role">AI Customer Support</p>' +
+        '<div id="noah-call-status">Connecting</div>' +
+        '<div id="noah-call-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>' +
+        '<div id="noah-call-transcript">' + GREETING + '</div>' +
+        '<div id="noah-call-row"><div class="n-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="#111"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" stroke="#111" stroke-width="2" stroke-linecap="round"/><path d="M12 17.5v3.5" stroke="#111" stroke-width="2" stroke-linecap="round"/><path d="M8.5 21.5h7" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></div><div class="n-input">Speak to Noah...</div></div>' +
+        '<button id="noah-call-end">End call</button>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    overlay.querySelector("#noah-call-close").addEventListener("click", endCall);
+    overlay.querySelector("#noah-call-end").addEventListener("click", endCall);
+  }
+
+  function renderTranscript(list) {
+    var agentLines = (list || []).filter(function (u) { return u.role === "agent" && u.content; });
+    var last = agentLines.length ? agentLines[agentLines.length - 1].content : GREETING;
+    setText("noah-call-transcript", last);
+  }
+
+  function endCall() {
+    var s = session; session = null;
+    try { if (s) s.end().catch(function () {}); } catch (err) {}
+    try { if (s && typeof s.disconnect === "function") s.disconnect(); } catch (err) {}
+    if (overlay) { overlay.remove(); overlay = null; }
+  }
+
+  window.addEventListener("click", function (e) {
+    var card = e.target && e.target.closest ? e.target.closest(".agent-card-wrap") : null;
+    if (!card) return;
+    var txt = card.textContent || "";
+    if (!/Noah/.test(txt) || !/AI Customer Support/.test(txt)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    if (session) { endCall(); return; }
+    showCall();
+    var pollT = null;
+    try {
+      session = client.createWebCall({
+        agent_id: AGENT_ID,
+        hooks: {
+          onStatus: function (st) { setText("noah-call-status", st === "live" ? "Live" : st === "ended" ? "Ended" : "Connecting"); },
+          onTranscript: function (t) { renderTranscript(t); },
+          onAgentStartTalking: function () { setText("noah-call-status", "Speaking"); },
+          onAgentStopTalking: function () { setText("noah-call-status", "Live"); },
+          onEnd: function () { session = null; setText("noah-call-status", "Ended"); },
+          onError: function (err) { console.error("Noah error", err); setText("noah-call-status", "Error"); }
+        }
+      });
+      pollT = setInterval(function () {
+        if (!session) { clearInterval(pollT); return; }
+        try { renderTranscript(session.transcript); } catch (err) {}
+      }, 1000);
+    } catch (err) {
+      console.error("Could not start Noah", err);
+      setText("noah-call-status", "Error");
+    }
+  }, true);
+})();
+</script>
 <style id="emma-call-style">
   #emma-call-overlay { position: fixed; inset: 0; z-index: 99999; background: rgba(15,23,42,.45); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: Inter, system-ui, sans-serif; }
   #emma-call-box { position: relative; width: 100%; max-width: 380px; background: linear-gradient(180deg, #f3f0ff 0%, #fdfcfb 45%); border-radius: 26px; box-shadow: 0 30px 80px rgba(0,0,0,.3); padding: 36px 28px 26px; text-align: center; color: #111; }
