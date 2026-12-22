@@ -2146,14 +2146,21 @@
 
   <section id="vsl" class="vsl-section" data-video-src="">
   <style>
-    .vsl-section { position: relative; padding: 24px 0 64px; background: transparent; }
-    .vsl-wrap { max-width: 540px; margin: 0 auto; padding: 0 16px; }
+    .vsl-section { position: relative; padding: 90px 0 70px; background: linear-gradient(180deg, oklch(0.98 0.004 80 / 0) 0%, oklch(0.955 0.008 258 / .85) 18%, oklch(0.962 0.006 80) 100%); }
+    .vsl-wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
+    .vsl-copy { min-width: 0; }
+    .vsl-eyebrow { margin: 0; font-size: clamp(20px, 1.8vw, 26px); letter-spacing: -0.02em; font-weight: 400; color: oklch(0.2 0.006 80); }
+    .vsl-title { margin: 8px 0 0; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.04; letter-spacing: -0.042em; font-weight: 500; color: oklch(0.2 0.006 80); }
+    .vsl-title span { color: oklch(0.5 0.2 261); }
+    .vsl-cta { margin-top: 32px; height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: oklch(0.55 0.2 262); color: oklch(0.99 0.002 80); font-size: 15px; font-weight: 500; cursor: pointer; box-shadow: 0 10px 24px -12px oklch(0.5 0.2 262 / .6); }
+    .vsl-caption { margin-top: 18px; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: oklch(0.2 0.006 80); text-align: center; }
+    .vsl-screen.is-playing .vsl-caption { display: none; }
     .vsl-outer { position: relative; padding: 20px 20px 20px; border-radius: 18px; background: linear-gradient(135deg, #ffffff 0%, #f6f9fc 55%, #e8f2fb 100%); box-shadow: 0 30px 60px -30px oklch(0.3 0.06 260 / .35), 0 1px 2px oklch(0.2 0.006 80 / .05); border: 1px solid oklch(1 0 0 / .8); }
     .vsl-window { background: #ffffff; border: 1px solid #ececec; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px -18px oklch(0.2 0.006 80 / .25); }
     .vsl-bar { height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 22px; border-bottom: 1px solid #efefef; background: #ffffff; }
     .vsl-bar i { width: 11px; height: 11px; border-radius: 999px; background: #d9d9d9; display: block; }
     .vsl-url { flex: 1; height: 22px; margin-left: 22px; border-radius: 999px; background: #f2f2f2; }
-    .vsl-screen { position: relative; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; background: #ffffff; cursor: pointer; }
+    .vsl-screen { position: relative; aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; cursor: pointer; }
     .vsl-screen iframe, .vsl-screen video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .vsl-play { width: 56px; height: 56px; border-radius: 999px; background: #0f7fd6; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 34px -8px rgba(15, 127, 214, .55); transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; }
     .vsl-play svg { width: 22px; height: 22px; margin-left: 4px; }
@@ -2161,6 +2168,10 @@
     .vsl-screen:focus-visible { outline: 3px solid oklch(0.6 0.19 260 / .5); outline-offset: -3px; }
     .vsl-screen.is-playing { cursor: default; }
     .vsl-screen.is-playing .vsl-play { display: none; }
+    @media (max-width: 900px) {
+      .vsl-wrap { grid-template-columns: 1fr; gap: 44px; padding: 0 22px; }
+      .vsl-section { padding: 70px 0 60px; }
+    }
     @media (max-width: 640px) {
       .vsl-wrap { padding: 0 18px; }
       .vsl-outer { padding: 22px 16px 22px; border-radius: 22px; }
@@ -2175,8 +2186,14 @@
         <div class="vsl-bar"><i></i><i></i><i></i><div class="vsl-url"></div></div>
         <div class="vsl-screen" role="button" tabindex="0" aria-label="Play video" data-vsl-play>
           <div class="vsl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.52.85l11.2-7.2a1 1 0 0 0 0-1.7L8.52 3.95A1 1 0 0 0 7 4.8z" fill="#ffffff"/></svg></div>
+          <div class="vsl-caption">watch our AI systems in action</div>
         </div>
       </div>
+    </div>
+    <div class="vsl-copy">
+      <p class="vsl-eyebrow">beyond the hype</p>
+      <h2 class="vsl-title">From AI potential to real <span>business results.</span></h2>
+      <button type="button" class="vsl-cta">Book a call</button>
     </div>
   </div>
   <script>
@@ -6380,6 +6397,114 @@ import { RetellClient } from "https://cdn.jsdelivr.net/npm/retell-client-js-sdk@
       console.error("Could not start Noah", err);
       setText("noah-call-status", "Error");
     }
+  }, true);
+})();
+</script>
+<style id="sofia-chat-style">
+  #sofia-chat-overlay { position: fixed; inset: 0; z-index: 99999; background: rgba(15,23,42,.45); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: Inter, system-ui, sans-serif; }
+  #sofia-chat-box { position: relative; width: 100%; max-width: 400px; height: min(560px, 90vh); display: flex; flex-direction: column; background: #fdfcfb; border-radius: 26px; box-shadow: 0 30px 80px rgba(0,0,0,.3); padding: 22px 20px 18px; color: #111; }
+  #sofia-chat-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; font-size: 20px; cursor: pointer; color: #374151; }
+  #sofia-chat-head { display: flex; align-items: center; gap: 10px; padding-right: 44px; }
+  #sofia-chat-avatar { width: 40px; height: 40px; border-radius: 999px; background: linear-gradient(135deg, #ea580c, #fb923c); color: #fff; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+  #sofia-chat-head h3 { margin: 0; font-size: 18px; font-weight: 700; }
+  #sofia-chat-head p { margin: 2px 0 0; font-size: 12px; color: #c2410c; }
+  #sofia-chat-log { flex: 1; overflow-y: auto; margin: 14px 0; display: flex; flex-direction: column; gap: 10px; }
+  .sofia-msg { max-width: 82%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; }
+  .sofia-msg.agent { align-self: flex-start; background: #fff; border: 1px solid #fed7aa; }
+  .sofia-msg.user { align-self: flex-end; background: #ea580c; color: #fff; }
+  .sofia-msg.error { align-self: stretch; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+  #sofia-chat-form { display: flex; gap: 8px; }
+  #sofia-chat-input { flex: 1; height: 46px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff; padding: 0 16px; font-size: 14px; }
+  #sofia-chat-send { height: 46px; padding: 0 18px; border: 0; border-radius: 999px; background: #ea580c; color: #fff; font-weight: 600; cursor: pointer; }
+  #sofia-chat-send:disabled { opacity: .6; cursor: default; }
+</style>
+<script id="sofia-card-chat">
+(function () {
+  var GREETING = "Hi, I'm Sofia. I take table reservations \u2014 tell me the date, time and how many are coming, and I'll book it.";
+  var CHAT_URL = "/api/sofia-chat";
+  var chatId = null, overlay = null, busy = false;
+
+  function addMsg(role, text) {
+    var log = overlay && overlay.querySelector("#sofia-chat-log");
+    if (!log) return;
+    var el = document.createElement("div");
+    el.className = "sofia-msg " + role;
+    el.textContent = text;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function closeChat() {
+    if (overlay) { overlay.remove(); overlay = null; }
+    chatId = null;
+    busy = false;
+  }
+
+  function openChat() {
+    overlay = document.createElement("div");
+    overlay.id = "sofia-chat-overlay";
+    overlay.innerHTML =
+      '<div id="sofia-chat-box">' +
+        '<button id="sofia-chat-close" aria-label="Close">&times;</button>' +
+        '<div id="sofia-chat-head"><div id="sofia-chat-avatar">S</div><div><h3>Sofia</h3><p>Table Reservation Chatbot</p></div></div>' +
+        '<div id="sofia-chat-log"></div>' +
+        '<form id="sofia-chat-form"><input id="sofia-chat-input" type="text" placeholder="Type your message..." autocomplete="off" maxlength="1000" /><button id="sofia-chat-send" type="submit">Send</button></form>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    overlay.querySelector("#sofia-chat-close").addEventListener("click", closeChat);
+    overlay.querySelector("#sofia-chat-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      sendMessage();
+    });
+    addMsg("agent", GREETING);
+    overlay.querySelector("#sofia-chat-input").focus();
+  }
+
+  function sendMessage() {
+    if (busy || !overlay) return;
+    var input = overlay.querySelector("#sofia-chat-input");
+    var text = (input.value || "").trim();
+    if (!text) return;
+    input.value = "";
+    addMsg("user", text);
+    busy = true;
+    var sendBtn = overlay.querySelector("#sofia-chat-send");
+    sendBtn.disabled = true;
+
+    fetch(CHAT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: chatId, message: text })
+    })
+      .then(function (res) {
+        return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+      })
+      .then(function (r) {
+        if (!r.ok || !r.data.reply) throw new Error((r.data && r.data.error) || "Sofia is unavailable right now.");
+        chatId = r.data.chat_id || chatId;
+        addMsg("agent", r.data.reply);
+      })
+      .catch(function (err) {
+        console.error("Sofia chat", err);
+        addMsg("error", "Sofia is unavailable right now. Please try again in a moment.");
+      })
+      .then(function () {
+        busy = false;
+        if (sendBtn) sendBtn.disabled = false;
+        if (overlay) overlay.querySelector("#sofia-chat-input").focus();
+      });
+  }
+
+  window.addEventListener("click", function (e) {
+    var card = e.target && e.target.closest ? e.target.closest(".agent-card-wrap") : null;
+    if (!card) return;
+    var txt = card.textContent || "";
+    if (!/Sofia/.test(txt) || !/Table Reservation Chatbot/.test(txt)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    if (overlay) { closeChat(); return; }
+    openChat();
   }, true);
 })();
 </script>
